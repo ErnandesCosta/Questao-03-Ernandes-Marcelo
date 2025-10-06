@@ -6,8 +6,14 @@ public class Main {
         order.addCake(new Saying(new VanillaCake(), "PLAIN!"));
         order.addCake(new Saying(new Sprinkles(new VanillaCake()), "FANCY!"));
 
-        // A IA gerou esta linha única, que é funcional mas pouco legível.
-        order.addCake(new Saying(new Saying(new Sprinkles(new Sprinkles(new MultiLayered(new StrawberryCake()))), "One of"), "EVERYTHING"));
+        // Ajuste: A criação do bolo complexo foi quebrada em múltiplos passos.
+        Cake everythingCake = new StrawberryCake();
+        everythingCake = new MultiLayered(everythingCake);
+        everythingCake = new Sprinkles(everythingCake);
+        everythingCake = new Sprinkles(everythingCake); // Granulado duplo
+        everythingCake = new Saying(everythingCake, "One of");
+        everythingCake = new Saying(everythingCake, "EVERYTHING");
+        order.addCake(everythingCake);
 
         order.printOrder();
     }
